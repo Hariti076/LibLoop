@@ -1,8 +1,8 @@
-const CACHE = 'libloop-shell-v1'
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg']
+const CACHE = 'libloop-shell-v3'
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()))
+  self.skipWaiting()
+  event.waitUntil(caches.open(CACHE))
 })
 
 self.addEventListener('activate', (event) => {
@@ -14,21 +14,36 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url)
   if (url.pathname.startsWith('/api/')) {
-    // Never fake successful circulation while offline
+    event.respondWith(fetch(event.request))
+    return
+  }
+  // Never cache Vite/dev modules or app JS/CSS — prevents blank pages after updates
+  if (
+    url.pathname.startsWith('/src/')
+    || url.pathname.startsWith('/@')
+    || url.pathname.startsWith('/node_modules/')
+    || url.pathname.endsWith('.js')
+    || url.pathname.endsWith('.css')
+    || url.pathname.endsWith('.tsx')
+    || url.pathname.endsWith('.ts')
+    || url.search.includes('t=')
+  ) {
     event.respondWith(fetch(event.request))
     return
   }
   if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match('/index.html')),
-    )
+    event.respondWith(fetch(event.request).catch(() => caches.match('/index.html')))
     return
   }
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request).then((res) => {
-      const copy = res.clone()
-      caches.open(CACHE).then((cache) => cache.put(event.request, copy))
-      return res
-    }).catch(() => cached)),
+    fetch(event.request)
+      .then((res) => {
+        if (res.ok && (url.pathname.endsWith('.png') || url.pathname.endsWith('.svg') || url.pathname.endsWith('.webmanifest'))) {
+          const copy = res.clone()
+          caches.open(CACHE).then((cache) => cache.put(event.request, copy))
+        }
+        return res
+      })
+      .catch(() => caches.match(event.request)),
   )
 })

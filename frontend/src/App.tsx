@@ -1,9 +1,10 @@
 import { Navigate, Route, Routes, useParams, useNavigate } from 'react-router-dom'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { AuthProvider, useAuth } from '@/context/AuthContext'
 import { ToastHost } from '@/components/ui'
 import { LibrarianLayout, StudentLayout } from '@/components/Layouts'
-import Landing from '@/pages/Landing'
+
+const Landing = lazy(() => import('@/pages/Landing'))
 import { LoginPage, RegisterPage } from '@/pages/Auth'
 import Overview from '@/pages/librarian/Overview'
 import Inventory from '@/pages/librarian/Inventory'
@@ -46,38 +47,40 @@ export default function App() {
   return (
     <AuthProvider>
       <ToastHost />
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/scan/:copyUid" element={<ScanDeepLink />} />
+      <Suspense fallback={<div className="grid min-h-screen place-items-center bg-[#0C0907] font-display text-2xl text-[#C4A36A]">LibLoop</div>}>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/scan/:copyUid" element={<ScanDeepLink />} />
 
-        <Route path="/librarian" element={<Protected role="librarian"><LibrarianLayout /></Protected>}>
-          <Route index element={<Overview />} />
-          <Route path="scanner" element={<SmartScanner />} />
-          <Route path="inventory" element={<Inventory />} />
-          <Route path="qr-studio" element={<QrStudio />} />
-          <Route path="students" element={<StudentsPage />} />
-          <Route path="requests" element={<RequestsPage />} />
-          <Route path="transactions" element={<TransactionsPage />} />
-          <Route path="reservations" element={<ReservationsAdmin />} />
-          <Route path="fines" element={<FinesAdmin />} />
-          <Route path="analytics" element={<AnalyticsPage />} />
-          <Route path="audit" element={<AuditPage />} />
-          <Route path="settings" element={<SettingsPage />} />
-        </Route>
+          <Route path="/librarian" element={<Protected role="librarian"><LibrarianLayout /></Protected>}>
+            <Route index element={<Overview />} />
+            <Route path="scanner" element={<SmartScanner />} />
+            <Route path="inventory" element={<Inventory />} />
+            <Route path="qr-studio" element={<QrStudio />} />
+            <Route path="students" element={<StudentsPage />} />
+            <Route path="requests" element={<RequestsPage />} />
+            <Route path="transactions" element={<TransactionsPage />} />
+            <Route path="reservations" element={<ReservationsAdmin />} />
+            <Route path="fines" element={<FinesAdmin />} />
+            <Route path="analytics" element={<AnalyticsPage />} />
+            <Route path="audit" element={<AuditPage />} />
+            <Route path="settings" element={<SettingsPage />} />
+          </Route>
 
-        <Route path="/student" element={<Protected role="student"><StudentLayout /></Protected>}>
-          <Route index element={<StudentHome />} />
-          <Route path="discover" element={<DiscoverPage />} />
-          <Route path="books/:id" element={<BookDetailPage />} />
-          <Route path="scan" element={<StudentScanPage />} />
-          <Route path="loans" element={<StudentLoansPage />} />
-          <Route path="more" element={<StudentMorePage />} />
-        </Route>
+          <Route path="/student" element={<Protected role="student"><StudentLayout /></Protected>}>
+            <Route index element={<StudentHome />} />
+            <Route path="discover" element={<DiscoverPage />} />
+            <Route path="books/:id" element={<BookDetailPage />} />
+            <Route path="scan" element={<StudentScanPage />} />
+            <Route path="loans" element={<StudentLoansPage />} />
+            <Route path="more" element={<StudentMorePage />} />
+          </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
     </AuthProvider>
   )
 }

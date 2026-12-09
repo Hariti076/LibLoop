@@ -19,9 +19,15 @@
   - [x] Scanner overlay beam (illustrative UI only)
   - [x] Auth / shared button & card refinements
 
+## UI / 3D landing (current branch)
+- [x] Cinematic R3F library walkthrough on `/` (GSAP ScrollTrigger camera walk)
+- [x] Floating books, featured open-book, QR scan HUD, Smart Library home CTAs
+- [x] prefers-reduced-motion fallback (no WebGL trap)
+- [x] Lazy-loaded landing chunk; backend/APIs untouched
+
 ## Remaining limitations
-- [ ] Landing catalog uses live `/books` only when authenticated; otherwise elegant fallback covers (clearly labeled)
-- [ ] Further table sorting polish / shared-layout page transitions can wait
+- [ ] 3D uses procedural shelves (lightweight) — not photogrammetry assets
+- [ ] Low-end GPUs may need further DPR/shadow tuning
 - [ ] Push `ui-experience-upgrade` only after review
 - [ ] Deploy still needs real Render host in `vercel.json`
 

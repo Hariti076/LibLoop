@@ -30,11 +30,11 @@ export function StudentHome() {
       <PageHeader title={`Hello, ${user?.full_name?.split(' ')[0]}`} subtitle="Scan. Borrow. Return. Repeat." />
       <div className="grid gap-4 md:grid-cols-[1.2fr_.8fr]">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-          <Card className="overflow-hidden bg-forest p-0 text-ivory">
-            <div className="bg-[radial-gradient(ellipse_at_top_right,rgba(196,163,106,.25),transparent_50%)] p-5">
-              <div className="text-xs uppercase tracking-[0.24em] text-ivory/70">Digital Library ID</div>
-              <div className="mt-2 font-display text-3xl">{user?.full_name}</div>
-              <div className="mt-1 text-sm text-ivory/80">{user?.roll_number} · {user?.department}</div>
+          <Card className="overflow-hidden bg-forest p-0 text-white">
+            <div className="bg-[radial-gradient(ellipse_at_top_right,rgba(255,46,138,.28),transparent_50%)] p-5">
+              <div className="text-xs font-bold uppercase tracking-[0.24em] text-softpink">Digital Library ID</div>
+              <div className="mt-2 text-3xl font-extrabold">{user?.full_name}</div>
+              <div className="mt-1 text-sm text-white/80">{user?.roll_number} · {user?.department}</div>
               <AuthImage src="/api/me/library-id-qr.png" alt="Library ID QR" className="mt-5 h-36 w-36 rounded-xl bg-white p-2 shadow-lg" />
               <div className="mt-3 font-mono text-xs tracking-wide">{user?.library_id}</div>
             </div>

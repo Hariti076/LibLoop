@@ -54,13 +54,13 @@ export default function Overview() {
 
   return (
     <div>
-      <PageHeader title="Overview" subtitle="Live statistics from PVPSIT Central Library (demo)" actions={<Link to="/librarian/requests" className="text-sm text-forest underline">Review requests</Link>} />
+      <PageHeader title="Dashboard" subtitle="Live statistics from Smart Library · PVPSIT Central Library (demo)" actions={<Link to="/librarian/requests" className="text-sm font-semibold text-pink">Review retrievals</Link>} />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map(([label, value], i) => (
           <motion.div key={String(label)} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
             <Card className="transition hover:-translate-y-0.5 hover:border-forest/20">
               <div className="text-xs uppercase tracking-[0.14em] text-muted">{label}</div>
-              <div className="mt-2 font-display text-3xl text-forest dark:text-ivory">{value}</div>
+              <div className="mt-2 text-3xl font-extrabold text-forest dark:text-warm">{value}</div>
             </Card>
           </motion.div>
         ))}

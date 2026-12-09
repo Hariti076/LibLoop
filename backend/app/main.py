@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.database import Base, SessionLocal, engine
-from app.routers import analytics, auth, books, circulation, copies, fines, notifications, reservations, students
+from app.routers import analytics, auth, books, circulation, copies, fines, notifications, public, reservations, students
 from app.seed import seed_database
 
 settings = get_settings()
@@ -34,6 +34,7 @@ app.add_middleware(
 )
 
 app.include_router(auth.router, prefix="/api")
+app.include_router(public.router, prefix="/api")
 app.include_router(books.router, prefix="/api")
 app.include_router(copies.router, prefix="/api")
 app.include_router(circulation.router, prefix="/api")

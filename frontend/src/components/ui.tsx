@@ -13,17 +13,17 @@ export function Button({
   size?: 'sm' | 'md' | 'lg'
 }) {
   const variants = {
-    primary: 'bg-forest text-ivory hover:bg-[#123028] active:scale-[0.98]',
-    secondary: 'bg-gold text-ink hover:bg-[#b8945c] active:scale-[0.98]',
-    ghost: 'bg-transparent hover:bg-black/5 dark:hover:bg-white/10',
+    primary: 'bg-pink text-white hover:bg-[#e02578] active:scale-[0.98] shadow-sm shadow-pink/25',
+    secondary: 'bg-forest text-white hover:bg-deep active:scale-[0.98]',
+    ghost: 'bg-transparent hover:bg-forest/5 dark:hover:bg-white/10',
     danger: 'bg-red-700 text-white hover:bg-red-800',
-    outline: 'border border-[var(--border)] bg-transparent hover:bg-sage/40 dark:hover:bg-white/5',
+    outline: 'border border-forest/20 bg-white text-forest hover:border-pink hover:text-pink dark:bg-transparent dark:text-warm dark:border-white/20',
   }
-  const sizes = { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4', lg: 'h-12 px-6 text-base' }
+  const sizes = { sm: 'h-9 px-3.5 text-sm', md: 'h-11 px-5', lg: 'h-12 px-7 text-base' }
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition duration-200 disabled:opacity-50 disabled:pointer-events-none',
+        'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 disabled:opacity-50 disabled:pointer-events-none',
         variants[variant],
         sizes[size],
         className,
@@ -76,7 +76,7 @@ export function Select({ className, children, ...props }: React.SelectHTMLAttrib
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-[0_8px_30px_rgba(32,39,34,0.04)]', className)}>{children}</div>
+  return <div className={cn('rounded-2xl border border-[var(--border)] bg-white p-4 shadow-[0_10px_40px_rgba(18,48,42,0.06)] dark:bg-[var(--card)]', className)}>{children}</div>
 }
 
 export function Skeleton({ className }: { className?: string }) {

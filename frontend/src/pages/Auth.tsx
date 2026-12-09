@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth, errMsg } from '@/context/AuthContext'
-import { Button, Card, Input, toast } from '@/components/ui'
+import { Button, Input, toast } from '@/components/ui'
 
 export function LoginPage() {
   const { login } = useAuth()
@@ -26,22 +26,25 @@ export function LoginPage() {
   }
 
   return (
-    <AuthShell title="Sign in to LibLoop" subtitle="Development demo credentials are prefilled. Do not use in production.">
+    <AuthShell
+      title="Welcome back"
+      subtitle="Sign in to Smart Library. Demo credentials are prefilled for development only."
+    >
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <label className="mb-1 block text-sm">Email</label>
+          <label className="mb-1 block text-sm font-medium text-deep">Email</label>
           <Input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required />
         </div>
         <div>
-          <label className="mb-1 block text-sm">Password</label>
+          <label className="mb-1 block text-sm font-medium text-deep">Password</label>
           <Input value={password} onChange={(e) => setPassword(e.target.value)} type="password" required />
         </div>
         <Button className="w-full" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</Button>
       </form>
       <p className="mt-4 text-center text-sm text-muted">
-        New student? <Link className="text-forest underline" to="/register">Register</Link>
+        New student? <Link className="font-semibold text-pink" to="/register">Create account</Link>
       </p>
-      <div className="mt-4 rounded-lg bg-forest/5 p-3 text-xs text-muted">
+      <div className="mt-4 rounded-2xl bg-sage/70 p-3 text-xs text-muted">
         Librarian: admin@libloop.demo / LibLoop@123<br />
         Student: student@libloop.demo / Student@123
       </div>
@@ -59,10 +62,15 @@ export function RegisterPage() {
     roll_number: '',
     department: 'CSE',
   })
+  const [confirm, setConfirm] = useState('')
   const [loading, setLoading] = useState(false)
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
+    if (form.password !== confirm) {
+      toast('Passwords do not match', 'error')
+      return
+    }
     setLoading(true)
     try {
       await register(form)
@@ -76,17 +84,17 @@ export function RegisterPage() {
   }
 
   return (
-    <AuthShell title="Student registration" subtitle="Librarian accounts cannot self-register.">
+    <AuthShell title="Create student account" subtitle="Librarian accounts cannot self-register.">
       <form onSubmit={onSubmit} className="space-y-3">
         {([
           ['full_name', 'Full name'],
+          ['roll_number', 'Student / Roll ID'],
           ['email', 'Email'],
-          ['roll_number', 'Roll number'],
           ['department', 'Department'],
           ['password', 'Password'],
         ] as const).map(([k, label]) => (
           <div key={k}>
-            <label className="mb-1 block text-sm">{label}</label>
+            <label className="mb-1 block text-sm font-medium text-deep">{label}</label>
             <Input
               type={k === 'password' ? 'password' : k === 'email' ? 'email' : 'text'}
               value={form[k]}
@@ -95,10 +103,14 @@ export function RegisterPage() {
             />
           </div>
         ))}
+        <div>
+          <label className="mb-1 block text-sm font-medium text-deep">Confirm password</label>
+          <Input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required />
+        </div>
         <Button className="w-full" disabled={loading}>{loading ? 'Creating…' : 'Create account'}</Button>
       </form>
       <p className="mt-4 text-center text-sm text-muted">
-        Already registered? <Link className="text-forest underline" to="/login">Sign in</Link>
+        Already registered? <Link className="font-semibold text-pink" to="/login">Sign in</Link>
       </p>
     </AuthShell>
   )
@@ -106,13 +118,23 @@ export function RegisterPage() {
 
 function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
-    <div className="flex min-h-screen items-center justify-center paper-grain p-4">
-      <Card className="w-full max-w-md border-forest/10 p-7">
-        <Link to="/" className="font-display text-2xl text-forest">LibLoop</Link>
-        <h1 className="mt-5 font-display text-3xl tracking-tight text-forest">{title}</h1>
-        <p className="mt-2 text-sm text-muted">{subtitle}</p>
-        <div className="mt-6">{children}</div>
-      </Card>
+    <div className="grid min-h-screen lg:grid-cols-2">
+      <div className="relative hidden overflow-hidden lg:block">
+        <img src="/images/library-auth.jpg" alt="Library interior" className="h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/50 to-forest/20" />
+        <div className="absolute bottom-10 left-10 right-10 text-white">
+          <div className="text-3xl font-extrabold">Smart Library</div>
+          <p className="mt-2 max-w-md text-white/80">Discover. Explore. Retrieve. — QR circulation with human verification.</p>
+        </div>
+      </div>
+      <div className="flex items-center justify-center bg-warm p-6">
+        <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-[0_20px_60px_rgba(18,48,42,0.08)]">
+          <Link to="/" className="text-xl font-extrabold text-forest">Smart Library</Link>
+          <h1 className="mt-5 text-3xl font-extrabold text-forest">{title}</h1>
+          <p className="mt-2 text-sm text-muted">{subtitle}</p>
+          <div className="mt-6">{children}</div>
+        </div>
+      </div>
     </div>
   )
 }

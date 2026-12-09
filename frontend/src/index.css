@@ -1,52 +1,50 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-forest: #173D32;
-  --color-sage: #DCE6DC;
-  --color-ivory: #F8F6EF;
-  --color-ink: #202722;
-  --color-gold: #C4A36A;
-  --color-emerald: #2F6F5E;
-  --color-surface: #FFFFFF;
-  --color-muted: #5C6B63;
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --color-forest: #12302A;
+  --color-deep: #25483D;
+  --color-sage: #DDE6DA;
+  --color-pink: #FF2E8A;
+  --color-softpink: #EAB8CB;
+  --color-warm: #F7F8F3;
+  --color-charcoal: #303B35;
+  --color-muted: #7C8980;
+  --color-ivory: #F7F8F3;
+  --color-ink: #303B35;
+  --color-gold: #FF2E8A;
+  --color-emerald: #25483D;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --bg: #F8F6EF;
-  --fg: #202722;
+  --bg: #DDE6DA;
+  --fg: #303B35;
   --card: #FFFFFF;
-  --border: #E2E0D6;
-  --sidebar: #173D32;
-  --sage: #DCE6DC;
-  --gold: #C4A36A;
+  --border: #C9D4C8;
+  --sidebar: #12302A;
+  --accent: #FF2E8A;
+  --heading: #12302A;
 }
 
 .dark {
   color-scheme: dark;
-  --bg: #101614;
-  --fg: #F8F6EF;
-  --card: #1A2420;
-  --border: #2C3A34;
-  --sidebar: #0E1C17;
-  --sage: #24342E;
-  --gold: #C4A36A;
+  --bg: #0E1A16;
+  --fg: #F7F8F3;
+  --card: #173029;
+  --border: #25483D;
+  --sidebar: #0A1512;
+  --accent: #FF2E8A;
+  --heading: #F7F8F3;
 }
 
 * { box-sizing: border-box; }
-
-html {
-  scroll-behavior: smooth;
-}
-
-html, body, #root {
-  min-height: 100%;
-}
+html { scroll-behavior: smooth; }
+html, body, #root { min-height: 100%; }
 
 body {
   margin: 0;
@@ -58,56 +56,49 @@ body {
 
 h1, h2, h3, .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  color: var(--heading);
+}
+
+.dark h1, .dark h2, .dark h3, .dark .font-display {
+  color: var(--heading);
 }
 
 .book-spine {
   background:
-    linear-gradient(90deg, rgba(0,0,0,.22), transparent 14%),
-    linear-gradient(180deg, rgba(255,255,255,.14), transparent 42%),
-    var(--cover, #173D32);
-  box-shadow:
-    0 18px 40px rgba(23, 61, 50, 0.18),
-    inset -2px 0 0 rgba(255,255,255,.08);
+    linear-gradient(90deg, rgba(0,0,0,.2), transparent 14%),
+    linear-gradient(180deg, rgba(255,255,255,.12), transparent 40%),
+    var(--cover, #12302A);
+  box-shadow: 0 14px 30px rgba(18, 48, 42, 0.16);
 }
 
-.paper-grain {
-  background-image:
-    radial-gradient(ellipse at top, rgba(196,163,106,.12), transparent 55%),
-    radial-gradient(ellipse at bottom left, rgba(220,230,220,.55), transparent 45%),
-    linear-gradient(180deg, #F8F6EF, #F3F0E6);
+.hero-zoom {
+  animation: heroZoom 18s ease-in-out infinite alternate;
 }
 
-.shelf-rail {
-  background:
-    linear-gradient(180deg, #2A4A3E, #173D32);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
 }
 
 .scan-beam {
-  background: linear-gradient(90deg, transparent, rgba(196,163,106,.85), transparent);
-  animation: scanSweep 2.4s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 46, 138, 0.95), transparent);
+  animation: scanSweep 2.2s ease-in-out infinite;
 }
 
 @keyframes scanSweep {
   0% { transform: translateY(-120%); opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
   100% { transform: translateY(220%); opacity: 0; }
 }
 
-@keyframes floatSoft {
-  0%, 100% { transform: translateY(0) rotate(var(--tilt, -4deg)); }
-  50% { transform: translateY(-10px) rotate(var(--tilt, -4deg)); }
-}
-
-.float-book {
-  animation: floatSoft 5.5s ease-in-out infinite;
-}
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .scan-beam, .float-book { animation: none !important; }
+  .hero-zoom, .scan-beam { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -117,6 +108,4 @@ h1, h2, h3, .font-display {
 
 @media print {
   .no-print { display: none !important; }
-  .print-only { display: block !important; }
-  body { background: white; }
 }

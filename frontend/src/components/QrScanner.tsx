@@ -94,7 +94,15 @@ export function QrScanner({ onScan, onManual }: Props) {
 
       {error && <div className="rounded-lg border border-gold/40 bg-gold/10 px-3 py-2 text-sm">{error}</div>}
 
-      <div id={boxId} className={mode === 'camera' ? 'overflow-hidden rounded-xl border border-[var(--border)]' : 'hidden'} />
+      <div className={mode === 'camera' ? 'relative overflow-hidden rounded-2xl border border-[var(--border)]' : 'hidden'}>
+        <div id={boxId} />
+        {mode === 'camera' && scanning && (
+          <div className="pointer-events-none absolute inset-0">
+            <div className="absolute inset-8 rounded-xl border border-gold/50" />
+            <div className="absolute inset-x-10 top-0 h-0.5 scan-beam" />
+          </div>
+        )}
+      </div>
       <div id={boxId + '-file'} className="hidden" />
 
       {mode === 'camera' && scanning && <p className="text-sm text-muted">Point the camera at a LibLoop book QR label.</p>}

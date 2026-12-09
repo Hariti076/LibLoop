@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import api, { errMsg } from '@/lib/api'
-import { Card, PageHeader, Spinner, StatusBadge, toast } from '@/components/ui'
+import { Card, PageHeader, Skeleton, StatusBadge, toast } from '@/components/ui'
 import { formatCurrency, formatDate } from '@/lib/utils'
 
 type Overview = {
@@ -32,7 +33,13 @@ export default function Overview() {
     api.get<Overview>('/overview').then((r) => setData(r.data)).catch((e) => toast(errMsg(e), 'error'))
   }, [])
 
-  if (!data) return <div className="flex justify-center py-20"><Spinner className="h-8 w-8" /></div>
+  if (!data) {
+    return (
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {Array.from({ length: 8 }).map((_, i) => <Card key={i}><Skeleton className="h-3 w-20" /><Skeleton className="mt-4 h-8 w-16" /></Card>)}
+      </div>
+    )
+  }
 
   const stats = [
     ['Physical copies', data.total_copies],
@@ -49,11 +56,13 @@ export default function Overview() {
     <div>
       <PageHeader title="Overview" subtitle="Live statistics from PVPSIT Central Library (demo)" actions={<Link to="/librarian/requests" className="text-sm text-forest underline">Review requests</Link>} />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map(([label, value]) => (
-          <Card key={String(label)}>
-            <div className="text-xs uppercase tracking-wide text-muted">{label}</div>
-            <div className="mt-2 font-display text-3xl text-forest dark:text-emerald">{value}</div>
-          </Card>
+        {stats.map(([label, value], i) => (
+          <motion.div key={String(label)} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
+            <Card className="transition hover:-translate-y-0.5 hover:border-forest/20">
+              <div className="text-xs uppercase tracking-[0.14em] text-muted">{label}</div>
+              <div className="mt-2 font-display text-3xl text-forest dark:text-ivory">{value}</div>
+            </Card>
+          </motion.div>
         ))}
       </div>
       <div className="mt-6 grid gap-4 xl:grid-cols-2">

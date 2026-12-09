@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import api, { type Book, type BookCopy, errMsg } from '@/lib/api'
 import { useAuth } from '@/context/AuthContext'
 import { QrScanner } from '@/components/QrScanner'
@@ -28,23 +29,37 @@ export function StudentHome() {
     <div>
       <PageHeader title={`Hello, ${user?.full_name?.split(' ')[0]}`} subtitle="Scan. Borrow. Return. Repeat." />
       <div className="grid gap-4 md:grid-cols-[1.2fr_.8fr]">
-        <Card className="bg-forest text-ivory">
-          <div className="text-sm uppercase tracking-[0.2em] text-ivory/70">Digital Library ID</div>
-          <div className="mt-2 font-display text-3xl">{user?.full_name}</div>
-          <div className="mt-1 text-sm text-ivory/80">{user?.roll_number} · {user?.department}</div>
-          <AuthImage src="/api/me/library-id-qr.png" alt="Library ID QR" className="mt-4 h-36 w-36 rounded-lg bg-white p-2" />
-          <div className="mt-2 font-mono text-xs">{user?.library_id}</div>
-        </Card>
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+          <Card className="overflow-hidden bg-forest p-0 text-ivory">
+            <div className="bg-[radial-gradient(ellipse_at_top_right,rgba(196,163,106,.25),transparent_50%)] p-5">
+              <div className="text-xs uppercase tracking-[0.24em] text-ivory/70">Digital Library ID</div>
+              <div className="mt-2 font-display text-3xl">{user?.full_name}</div>
+              <div className="mt-1 text-sm text-ivory/80">{user?.roll_number} · {user?.department}</div>
+              <AuthImage src="/api/me/library-id-qr.png" alt="Library ID QR" className="mt-5 h-36 w-36 rounded-xl bg-white p-2 shadow-lg" />
+              <div className="mt-3 font-mono text-xs tracking-wide">{user?.library_id}</div>
+            </div>
+          </Card>
+        </motion.div>
         <Card>
           <h2 className="font-display text-xl">Active loans</h2>
           <div className="mt-3 space-y-3">
-            {loans.map((l) => (
-              <div key={l.id} className="rounded-lg border border-[var(--border)] p-3">
-                <div className="font-medium">{l.book_title}</div>
-                <div className="text-xs text-muted">Due {formatDate(l.due_at)} · {l.days_remaining}d left</div>
-                <div className="mt-1"><StatusBadge status={l.is_overdue ? 'overdue' : l.status} /></div>
-              </div>
-            ))}
+            {loans.map((l) => {
+              const total = 14
+              const left = typeof l.days_remaining === 'number' ? l.days_remaining : 0
+              const pct = Math.max(0, Math.min(100, ((total - Math.min(total, Math.max(0, total - left))) / total) * 100))
+              const progress = l.is_overdue ? 100 : Math.max(8, 100 - (left / total) * 100)
+              return (
+                <div key={l.id} className="rounded-xl border border-[var(--border)] p-3">
+                  <div className="font-medium">{l.book_title}</div>
+                  <div className="text-xs text-muted">Due {formatDate(l.due_at)} · {l.days_remaining}d left</div>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-sage/80 dark:bg-white/10">
+                    <div className={`h-full rounded-full ${l.is_overdue ? 'bg-red-600' : 'bg-forest'}`} style={{ width: `${progress}%` }} />
+                  </div>
+                  <div className="mt-2"><StatusBadge status={l.is_overdue ? 'overdue' : l.status} /></div>
+                  <span className="sr-only">{pct}</span>
+                </div>
+              )
+            })}
             {!loans.length && <EmptyState title="No active loans" />}
           </div>
         </Card>
@@ -93,20 +108,22 @@ export function DiscoverPage() {
         <Button onClick={() => load()}>Search</Button>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        {books.map((b) => (
-          <Link key={b.id} to={`/student/books/${b.id}`}>
-            <Card className="flex gap-3 transition hover:border-forest/40">
-              <BookCover title={b.title} author={b.author} color={b.cover_color} className="w-16" />
-              <div>
-                <div className="font-display text-lg">{b.title}</div>
-                <div className="text-sm text-muted">{b.author}</div>
-                <div className="mt-2 flex gap-2">
-                  <Badge tone={b.available_copies ? 'success' : 'warn'}>{b.available_copies ? 'Available' : 'Unavailable'}</Badge>
-                  <Badge>{b.category}</Badge>
+        {books.map((b, i) => (
+          <motion.div key={b.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i * 0.03, 0.3) }}>
+            <Link to={`/student/books/${b.id}`}>
+              <Card className="flex gap-3 transition hover:-translate-y-0.5 hover:border-forest/30">
+                <BookCover title={b.title} author={b.author} color={b.cover_color} className="w-16 transition group-hover:scale-[1.02]" />
+                <div>
+                  <div className="font-display text-lg">{b.title}</div>
+                  <div className="text-sm text-muted">{b.author}</div>
+                  <div className="mt-2 flex gap-2">
+                    <Badge tone={b.available_copies ? 'success' : 'warn'}>{b.available_copies ? 'Available' : 'Unavailable'}</Badge>
+                    <Badge>{b.category}</Badge>
+                  </div>
                 </div>
-              </div>
-            </Card>
-          </Link>
+              </Card>
+            </Link>
+          </motion.div>
         ))}
       </div>
     </div>

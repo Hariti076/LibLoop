@@ -13,17 +13,17 @@ export function Button({
   size?: 'sm' | 'md' | 'lg'
 }) {
   const variants = {
-    primary: 'bg-forest text-ivory hover:bg-[#0e3229]',
-    secondary: 'bg-gold text-ink hover:bg-[#c49845]',
+    primary: 'bg-forest text-ivory hover:bg-[#123028] active:scale-[0.98]',
+    secondary: 'bg-gold text-ink hover:bg-[#b8945c] active:scale-[0.98]',
     ghost: 'bg-transparent hover:bg-black/5 dark:hover:bg-white/10',
     danger: 'bg-red-700 text-white hover:bg-red-800',
-    outline: 'border border-[var(--border)] bg-transparent hover:bg-black/5',
+    outline: 'border border-[var(--border)] bg-transparent hover:bg-sage/40 dark:hover:bg-white/5',
   }
-  const sizes = { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4', lg: 'h-12 px-6 text-lg' }
+  const sizes = { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4', lg: 'h-12 px-6 text-base' }
   return (
     <button
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition disabled:opacity-50 disabled:pointer-events-none',
+        'inline-flex items-center justify-center gap-2 rounded-xl font-medium transition duration-200 disabled:opacity-50 disabled:pointer-events-none',
         variants[variant],
         sizes[size],
         className,
@@ -76,7 +76,11 @@ export function Select({ className, children, ...props }: React.SelectHTMLAttrib
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm', className)}>{children}</div>
+  return <div className={cn('rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-[0_8px_30px_rgba(32,39,34,0.04)]', className)}>{children}</div>
+}
+
+export function Skeleton({ className }: { className?: string }) {
+  return <div className={cn('animate-pulse rounded-lg bg-sage/70 dark:bg-white/10', className)} />
 }
 
 export function Badge({ children, tone = 'default' }: { children: ReactNode; tone?: 'default' | 'success' | 'warn' | 'danger' | 'info' }) {

@@ -106,11 +106,11 @@ export function RegisterPage() {
 
 function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-ivory p-4 shelf-texture">
-      <Card className="w-full max-w-md p-6">
+    <div className="flex min-h-screen items-center justify-center paper-grain p-4">
+      <Card className="w-full max-w-md border-forest/10 p-7">
         <Link to="/" className="font-display text-2xl text-forest">LibLoop</Link>
-        <h1 className="mt-4 font-display text-3xl">{title}</h1>
-        <p className="mt-1 text-sm text-muted">{subtitle}</p>
+        <h1 className="mt-5 font-display text-3xl tracking-tight text-forest">{title}</h1>
+        <p className="mt-2 text-sm text-muted">{subtitle}</p>
         <div className="mt-6">{children}</div>
       </Card>
     </div>

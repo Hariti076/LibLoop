@@ -64,6 +64,8 @@ cd backend
 
 ## Deployment preparation (not deployed yet)
 
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 - Frontend: `frontend/vercel.json` — replace `REPLACE_WITH_RENDER_API_HOST` after creating the API.
 - Backend: `backend/render.yaml` + `backend/runtime.txt` (Python 3.12).
 - Attach a Render persistent disk for SQLite (`DATABASE_URL=sqlite:////data/libloop.db`).

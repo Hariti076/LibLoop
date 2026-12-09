@@ -1,9 +1,10 @@
 # LibLoop Progress
 
 ## Checkpoint
-- Git baseline tag: `v1.0-hackathon-baseline` (local)
+- Git baseline tag: `v1.0-hackathon-baseline` (local, commit on `master`)
 - SQLite backup: `backups/libloop-*.db` (gitignored)
-- Remote: none configured — local checkpoint only
+- Remote: **none configured** — local checkpoint preserved; push when a private remote is added
+- Readiness pass: authenticated exports, student nav, QR deep-link, deploy docs
 
 ## Completed
 - [x] Auth, roles, student registration, persistent SQLite

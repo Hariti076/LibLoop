@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-forest: #123D32;
+  --color-emerald: #10B981;
+  --color-ivory: #F7F5EF;
+  --color-ink: #18212B;
+  --color-gold: #D4A853;
+  --color-surface: #FFFFFF;
+  --color-muted: #6B7280;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #F7F5EF;
+  --fg: #18212B;
+  --card: #FFFFFF;
+  --border: #E5E1D8;
+  --sidebar: #123D32;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0F1614;
+  --fg: #F7F5EF;
+  --card: #18212B;
+  --border: #2A3532;
+  --sidebar: #0B1F1A;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.book-spine {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.18), transparent 12%),
+    linear-gradient(180deg, rgba(255,255,255,.12), transparent 40%),
+    var(--cover, #123D32);
+}
+
+.shelf-texture {
+  background-image:
+    linear-gradient(180deg, transparent 0%, rgba(18,61,50,.04) 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 24px,
+      rgba(18,61,50,.03) 24px,
+      rgba(18,61,50,.03) 25px
+    );
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  body { background: white; }
+}

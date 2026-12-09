@@ -1,0 +1,236 @@
+import { forwardRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, useEffect, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { X } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+
+export function Button({
+  className,
+  variant = 'primary',
+  size = 'md',
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline'
+  size?: 'sm' | 'md' | 'lg'
+}) {
+  const variants = {
+    primary: 'bg-forest text-ivory hover:bg-[#0e3229]',
+    secondary: 'bg-gold text-ink hover:bg-[#c49845]',
+    ghost: 'bg-transparent hover:bg-black/5 dark:hover:bg-white/10',
+    danger: 'bg-red-700 text-white hover:bg-red-800',
+    outline: 'border border-[var(--border)] bg-transparent hover:bg-black/5',
+  }
+  const sizes = { sm: 'h-8 px-3 text-sm', md: 'h-10 px-4', lg: 'h-12 px-6 text-lg' }
+  return (
+    <button
+      className={cn(
+        'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition disabled:opacity-50 disabled:pointer-events-none',
+        variants[variant],
+        sizes[size],
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input(
+  { className, ...props },
+  ref,
+) {
+  return (
+    <input
+      ref={ref}
+      className={cn(
+        'h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 text-sm outline-none focus:ring-2 focus:ring-emerald/40',
+        className,
+      )}
+      {...props}
+    />
+  )
+})
+
+export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return (
+    <textarea
+      className={cn(
+        'min-h-24 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald/40',
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+export function Select({ className, children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <select
+      className={cn(
+        'h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 text-sm outline-none focus:ring-2 focus:ring-emerald/40',
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </select>
+  )
+}
+
+export function Card({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className={cn('rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm', className)}>{children}</div>
+}
+
+export function Badge({ children, tone = 'default' }: { children: ReactNode; tone?: 'default' | 'success' | 'warn' | 'danger' | 'info' }) {
+  const tones = {
+    default: 'bg-black/5 text-ink dark:bg-white/10 dark:text-ivory',
+    success: 'bg-emerald/15 text-forest dark:text-emerald',
+    warn: 'bg-gold/20 text-[#8a6a1f]',
+    danger: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200',
+    info: 'bg-sky-100 text-sky-900 dark:bg-sky-900/40 dark:text-sky-100',
+  }
+  return <span className={cn('inline-flex rounded-md px-2 py-0.5 text-xs font-semibold', tones[tone])}>{children}</span>
+}
+
+export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
+  return (
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 className="font-display text-3xl tracking-tight">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+      </div>
+      {actions}
+    </div>
+  )
+}
+
+export function EmptyState({ title, description }: { title: string; description?: string }) {
+  return (
+    <div className="rounded-xl border border-dashed border-[var(--border)] p-10 text-center">
+      <p className="font-display text-xl">{title}</p>
+      {description && <p className="mt-2 text-sm text-muted">{description}</p>}
+    </div>
+  )
+}
+
+export function Spinner({ className }: { className?: string }) {
+  return <div className={cn('h-5 w-5 animate-spin rounded-full border-2 border-forest border-t-transparent', className)} />
+}
+
+export function Modal({
+  open,
+  onClose,
+  title,
+  children,
+}: {
+  open: boolean
+  onClose: () => void
+  title: string
+  children: ReactNode
+}) {
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div className="fixed inset-0 z-50 flex items-center justify-center p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+          <motion.div
+            initial={{ y: 16, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 12, opacity: 0 }}
+            className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xl"
+          >
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <h2 className="font-display text-xl">{title}</h2>
+              <button onClick={onClose} className="rounded-lg p-1 hover:bg-black/5" aria-label="Close">
+                <X size={18} />
+              </button>
+            </div>
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
+
+type Toast = { id: number; message: string; type: 'success' | 'error' | 'info' }
+let pushToast: ((t: Omit<Toast, 'id'>) => void) | null = null
+
+export function toast(message: string, type: Toast['type'] = 'info') {
+  pushToast?.({ message, type })
+}
+
+export function ToastHost() {
+  const [items, setItems] = useState<Toast[]>([])
+  useEffect(() => {
+    pushToast = (t) => {
+      const id = Date.now() + Math.random()
+      setItems((prev) => [...prev, { ...t, id }])
+      setTimeout(() => setItems((prev) => prev.filter((x) => x.id !== id)), 3500)
+    }
+    return () => {
+      pushToast = null
+    }
+  }, [])
+  return (
+    <div className="pointer-events-none fixed right-4 top-4 z-[60] flex w-80 flex-col gap-2">
+      <AnimatePresence>
+        {items.map((t) => (
+          <motion.div
+            key={t.id}
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 24 }}
+            className={cn(
+              'pointer-events-auto rounded-lg border px-4 py-3 text-sm shadow-lg',
+              t.type === 'success' && 'border-emerald/30 bg-forest text-ivory',
+              t.type === 'error' && 'border-red-300 bg-red-700 text-white',
+              t.type === 'info' && 'border-[var(--border)] bg-[var(--card)]',
+            )}
+          >
+            {t.message}
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+export function BookCover({ title, author, color, className }: { title: string; author: string; color: string; className?: string }) {
+  return (
+    <div
+      className={cn('book-spine flex aspect-[2/3] flex-col justify-between rounded-md p-3 text-white shadow-md', className)}
+      style={{ ['--cover' as string]: color }}
+    >
+      <div className="text-[10px] uppercase tracking-[0.2em] opacity-80">LibLoop</div>
+      <div>
+        <div className="font-display text-sm leading-tight line-clamp-3">{title}</div>
+        <div className="mt-2 text-[11px] opacity-80 line-clamp-1">{author}</div>
+      </div>
+    </div>
+  )
+}
+
+export function StatusBadge({ status }: { status: string }) {
+  const map: Record<string, 'success' | 'warn' | 'danger' | 'info' | 'default'> = {
+    available: 'success',
+    issued: 'info',
+    reserved: 'warn',
+    archived: 'default',
+    pending: 'warn',
+    approved: 'success',
+    rejected: 'danger',
+    active: 'info',
+    overdue: 'danger',
+    returned: 'success',
+    waiting: 'warn',
+    ready: 'success',
+    paid: 'success',
+    waived: 'default',
+  }
+  return <Badge tone={map[status] || 'default'}>{status}</Badge>
+}

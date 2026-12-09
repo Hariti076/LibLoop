@@ -1,0 +1,4 @@
+title,author,isbn,category,department,publisher,description,accession_number,floor,rack,shelf,condition
+Modern Web Development,Ada Lovelace,9783333333333,Programming,CSE,Tech Books,Demo import title,ACC-BULK-001,2,B,3,Good
+Modern Web Development,Ada Lovelace,9783333333333,Programming,CSE,Tech Books,Demo import title,ACC-BULK-002,2,B,3,Good
+Library Science Primer,S. Ranganathan,9784444444444,Library Science,S&H,Academic Press,Classification basics,ACC-BULK-003,1,C,1,Good

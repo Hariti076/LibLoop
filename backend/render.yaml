@@ -1,0 +1,28 @@
+# Render blueprint — fill CORS_ORIGINS and FRONTEND_URL after creating the Vercel app.
+# SQLite on Render is ephemeral unless a persistent disk is attached at /data.
+services:
+  - type: web
+    name: libloop-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: ENVIRONMENT
+        value: production
+      - key: SEED_DEMO_DATA
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:////data/libloop.db
+      - key: CORS_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+    disk:
+      name: libloop-data
+      mountPath: /data
+      sizeGB: 1

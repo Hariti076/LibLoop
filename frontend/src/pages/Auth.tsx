@@ -28,7 +28,7 @@ export function LoginPage() {
   return (
     <AuthShell
       title="Welcome back"
-      subtitle="Sign in to Smart Library. Demo credentials are prefilled for development only."
+      subtitle="Sign in to LibLoop. Demo credentials are prefilled for development only."
     >
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
@@ -42,7 +42,7 @@ export function LoginPage() {
         <Button className="w-full" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</Button>
       </form>
       <p className="mt-4 text-center text-sm text-muted">
-        New student? <Link className="font-semibold text-pink" to="/register">Create account</Link>
+        New student? <Link className="font-semibold text-deep hover:text-forest" to="/register">Create account</Link>
       </p>
       <div className="mt-4 rounded-2xl bg-sage/70 p-3 text-xs text-muted">
         Librarian: admin@libloop.demo / LibLoop@123<br />
@@ -110,7 +110,7 @@ export function RegisterPage() {
         <Button className="w-full" disabled={loading}>{loading ? 'Creating…' : 'Create account'}</Button>
       </form>
       <p className="mt-4 text-center text-sm text-muted">
-        Already registered? <Link className="font-semibold text-pink" to="/login">Sign in</Link>
+        Already registered? <Link className="font-semibold text-deep hover:text-forest" to="/login">Sign in</Link>
       </p>
     </AuthShell>
   )
@@ -122,14 +122,14 @@ function AuthShell({ title, subtitle, children }: { title: string; subtitle: str
       <div className="relative hidden overflow-hidden lg:block">
         <img src="/images/library-auth.jpg" alt="Library interior" className="h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/50 to-forest/20" />
-        <div className="absolute bottom-10 left-10 right-10 text-white">
-          <div className="text-3xl font-extrabold">Smart Library</div>
-          <p className="mt-2 max-w-md text-white/80">Discover. Explore. Retrieve. — QR circulation with human verification.</p>
+        <div className="absolute bottom-10 left-10 right-10 text-ivory">
+          <div className="text-3xl font-extrabold text-ivory">LibLoop</div>
+          <p className="mt-2 max-w-md text-[#E8E4D8]">Discover. Explore. Retrieve. — QR circulation with human verification.</p>
         </div>
       </div>
       <div className="flex items-center justify-center bg-warm p-6">
         <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-[0_20px_60px_rgba(18,48,42,0.08)]">
-          <Link to="/" className="text-xl font-extrabold text-forest">Smart Library</Link>
+          <Link to="/" className="text-xl font-extrabold text-forest">LibLoop</Link>
           <h1 className="mt-5 text-3xl font-extrabold text-forest">{title}</h1>
           <p className="mt-2 text-sm text-muted">{subtitle}</p>
           <div className="mt-6">{children}</div>

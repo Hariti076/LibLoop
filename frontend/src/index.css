@@ -7,14 +7,14 @@
   --color-forest: #12302A;
   --color-deep: #25483D;
   --color-sage: #DDE6DA;
-  --color-pink: #FF2E8A;
-  --color-softpink: #EAB8CB;
-  --color-warm: #F7F8F3;
+  --color-pink: #C4A36A;
+  --color-softpink: #E4D2A8;
+  --color-warm: #F8F6EF;
   --color-charcoal: #303B35;
-  --color-muted: #7C8980;
-  --color-ivory: #F7F8F3;
+  --color-muted: #4A5751;
+  --color-ivory: #F8F6EF;
   --color-ink: #303B35;
-  --color-gold: #FF2E8A;
+  --color-gold: #C4A36A;
   --color-emerald: #25483D;
   --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
@@ -25,21 +25,25 @@
   --bg: #DDE6DA;
   --fg: #303B35;
   --card: #FFFFFF;
-  --border: #C9D4C8;
+  --border: #C5D0C4;
   --sidebar: #12302A;
-  --accent: #FF2E8A;
+  --accent: #C4A36A;
   --heading: #12302A;
+  --on-dark: #F8F6EF;
+  --on-dark-muted: #E8E4D8;
 }
 
 .dark {
   color-scheme: dark;
   --bg: #0E1A16;
-  --fg: #F7F8F3;
+  --fg: #F8F6EF;
   --card: #173029;
   --border: #25483D;
   --sidebar: #0A1512;
-  --accent: #FF2E8A;
-  --heading: #F7F8F3;
+  --accent: #C4A36A;
+  --heading: #F8F6EF;
+  --on-dark: #F8F6EF;
+  --on-dark-muted: #D8D4C8;
 }
 
 * { box-sizing: border-box; }
@@ -54,14 +58,34 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Typography only — never force heading color (breaks hero / dark panels) */
 h1, h2, h3, .font-display {
   font-family: var(--font-display);
   letter-spacing: -0.03em;
+}
+
+.text-heading {
   color: var(--heading);
 }
 
-.dark h1, .dark h2, .dark h3, .dark .font-display {
-  color: var(--heading);
+.on-dark,
+.on-dark h1,
+.on-dark h2,
+.on-dark h3,
+.on-dark .font-display {
+  color: var(--on-dark);
+}
+
+.on-dark .on-dark-muted,
+.on-dark p {
+  color: var(--on-dark-muted);
+}
+
+.hero-scrim {
+  background:
+    linear-gradient(90deg, rgba(18, 48, 42, 0.94) 0%, rgba(18, 48, 42, 0.82) 38%, rgba(18, 48, 42, 0.42) 72%, rgba(18, 48, 42, 0.28) 100%),
+    linear-gradient(180deg, rgba(18, 48, 42, 0.4) 0%, transparent 38%, rgba(18, 48, 42, 0.58) 100%);
+  pointer-events: none;
 }
 
 .book-spine {
@@ -82,7 +106,7 @@ h1, h2, h3, .font-display {
 }
 
 .scan-beam {
-  background: linear-gradient(90deg, transparent, rgba(255, 46, 138, 0.95), transparent);
+  background: linear-gradient(90deg, transparent, rgba(196, 163, 106, 0.95), transparent);
   animation: scanSweep 2.2s ease-in-out infinite;
 }
 

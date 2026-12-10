@@ -2,8 +2,8 @@
   "name": "LibLoop",
   "short_name": "LibLoop",
   "description": "Smart QR-Based Library Circulation System",
-  "theme_color": "#123D32",
-  "background_color": "#F7F5EF",
+  "theme_color": "#12302A",
+  "background_color": "#F8F6EF",
   "display": "standalone",
   "start_url": "/",
   "icons": [

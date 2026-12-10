@@ -54,7 +54,7 @@ export default function Overview() {
 
   return (
     <div>
-      <PageHeader title="Dashboard" subtitle="Live statistics from Smart Library · PVPSIT Central Library (demo)" actions={<Link to="/librarian/requests" className="text-sm font-semibold text-pink">Review retrievals</Link>} />
+      <PageHeader title="Dashboard" subtitle="Live statistics from LibLoop · PVPSIT Central Library (demo)" actions={<Link to="/librarian/requests" className="text-sm font-semibold text-deep hover:text-forest">Review retrievals</Link>} />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map(([label, value], i) => (
           <motion.div key={String(label)} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>

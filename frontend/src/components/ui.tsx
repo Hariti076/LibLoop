@@ -13,11 +13,11 @@ export function Button({
   size?: 'sm' | 'md' | 'lg'
 }) {
   const variants = {
-    primary: 'bg-pink text-white hover:bg-[#e02578] active:scale-[0.98] shadow-sm shadow-pink/25',
-    secondary: 'bg-forest text-white hover:bg-deep active:scale-[0.98]',
-    ghost: 'bg-transparent hover:bg-forest/5 dark:hover:bg-white/10',
+    primary: 'bg-gold text-forest hover:bg-[#b89455] active:scale-[0.98] shadow-sm shadow-forest/10',
+    secondary: 'bg-forest text-ivory hover:bg-deep active:scale-[0.98]',
+    ghost: 'bg-transparent text-forest hover:bg-forest/5 dark:text-ivory dark:hover:bg-white/10',
     danger: 'bg-red-700 text-white hover:bg-red-800',
-    outline: 'border border-forest/20 bg-white text-forest hover:border-pink hover:text-pink dark:bg-transparent dark:text-warm dark:border-white/20',
+    outline: 'border border-forest/25 bg-white text-forest hover:border-gold hover:text-deep dark:bg-transparent dark:text-ivory dark:border-white/25 dark:hover:border-gold',
   }
   const sizes = { sm: 'h-9 px-3.5 text-sm', md: 'h-11 px-5', lg: 'h-12 px-7 text-base' }
   return (
@@ -41,7 +41,7 @@ export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputE
     <input
       ref={ref}
       className={cn(
-        'h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 text-sm outline-none focus:ring-2 focus:ring-emerald/40',
+        'h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 text-sm text-charcoal outline-none focus:ring-2 focus:ring-gold/50 dark:text-ivory',
         className,
       )}
       {...props}
@@ -53,7 +53,7 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
   return (
     <textarea
       className={cn(
-        'min-h-24 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald/40',
+        'min-h-24 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm text-charcoal outline-none focus:ring-2 focus:ring-gold/50 dark:text-ivory',
         className,
       )}
       {...props}
@@ -65,7 +65,7 @@ export function Select({ className, children, ...props }: React.SelectHTMLAttrib
   return (
     <select
       className={cn(
-        'h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 text-sm outline-none focus:ring-2 focus:ring-emerald/40',
+        'h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 text-sm text-charcoal outline-none focus:ring-2 focus:ring-gold/50 dark:text-ivory',
         className,
       )}
       {...props}
@@ -86,8 +86,8 @@ export function Skeleton({ className }: { className?: string }) {
 export function Badge({ children, tone = 'default' }: { children: ReactNode; tone?: 'default' | 'success' | 'warn' | 'danger' | 'info' }) {
   const tones = {
     default: 'bg-black/5 text-ink dark:bg-white/10 dark:text-ivory',
-    success: 'bg-emerald/15 text-forest dark:text-emerald',
-    warn: 'bg-gold/20 text-[#8a6a1f]',
+    success: 'bg-emerald/15 text-forest dark:bg-gold/20 dark:text-ivory',
+    warn: 'bg-gold/25 text-[#5C4824] dark:bg-gold/25 dark:text-ivory',
     danger: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200',
     info: 'bg-sky-100 text-sky-900 dark:bg-sky-900/40 dark:text-sky-100',
   }
@@ -98,7 +98,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="font-display text-3xl tracking-tight">{title}</h1>
+        <h1 className="font-display text-heading text-3xl tracking-tight text-forest dark:text-ivory">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
       </div>
       {actions}
@@ -109,7 +109,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
 export function EmptyState({ title, description }: { title: string; description?: string }) {
   return (
     <div className="rounded-xl border border-dashed border-[var(--border)] p-10 text-center">
-      <p className="font-display text-xl">{title}</p>
+      <p className="font-display text-xl text-forest dark:text-ivory">{title}</p>
       {description && <p className="mt-2 text-sm text-muted">{description}</p>}
     </div>
   )
@@ -148,7 +148,7 @@ export function Modal({
             className="relative z-10 max-h-[90vh] w-full max-w-lg overflow-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xl"
           >
             <div className="mb-4 flex items-center justify-between gap-3">
-              <h2 className="font-display text-xl">{title}</h2>
+              <h2 className="font-display text-xl text-forest dark:text-ivory">{title}</h2>
               <button onClick={onClose} className="rounded-lg p-1 hover:bg-black/5" aria-label="Close">
                 <X size={18} />
               </button>
@@ -191,9 +191,9 @@ export function ToastHost() {
             exit={{ opacity: 0, x: 24 }}
             className={cn(
               'pointer-events-auto rounded-lg border px-4 py-3 text-sm shadow-lg',
-              t.type === 'success' && 'border-emerald/30 bg-forest text-ivory',
+              t.type === 'success' && 'border-gold/40 bg-forest text-ivory',
               t.type === 'error' && 'border-red-300 bg-red-700 text-white',
-              t.type === 'info' && 'border-[var(--border)] bg-[var(--card)]',
+              t.type === 'info' && 'border-[var(--border)] bg-[var(--card)] text-charcoal dark:text-ivory',
             )}
           >
             {t.message}

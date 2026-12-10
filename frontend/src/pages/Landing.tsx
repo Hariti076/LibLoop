@@ -67,32 +67,57 @@ export default function Landing() {
             alt="University library interior"
             className={`h-full w-full object-cover ${reduce ? '' : 'hero-zoom'}`}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest/90 via-forest/70 to-forest/35" />
+          <div className="hero-scrim absolute inset-0" />
         </motion.div>
         <div className="relative mx-auto flex min-h-[calc(92vh-4rem)] max-w-7xl flex-col justify-center px-4 py-20 md:px-6">
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduce ? false : { y: 24 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.6 }}
-            className="max-w-2xl text-white"
+            className="on-dark max-w-2xl"
           >
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-softpink">
-              <span className="h-1.5 w-1.5 rounded-full bg-pink" /> PVPSIT Central Library
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-forest/40 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              <span className="h-1.5 w-1.5 rounded-full bg-gold" /> PVPSIT Central Library · LibLoop
             </div>
-            <h1 className="text-5xl font-extrabold leading-[1.05] text-white md:text-7xl">
-              Discover. Explore.<br />Retrieve.
+            <h1 className="text-5xl font-extrabold leading-[1.05] text-[#F8F6EF] md:text-7xl">
+              {(['Discover.', 'Explore.'] as const).map((word, i) => (
+                <motion.span
+                  key={word}
+                  className="inline-block text-[#F8F6EF]"
+                  initial={reduce ? false : { y: 18 }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  style={{ color: '#F8F6EF', opacity: 1 }}
+                >
+                  {word}{'\u00A0'}
+                </motion.span>
+              ))}
+              <br />
+              <motion.span
+                className="inline-block text-[#F8F6EF]"
+                initial={reduce ? false : { y: 18 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.5, delay: 0.16 }}
+                style={{ color: '#F8F6EF', opacity: 1 }}
+              >
+                Retrieve.
+              </motion.span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-white/80">
+            <p className="mt-5 max-w-xl text-lg text-[#E8E4D8]">
               Your smarter way to discover books, explore knowledge and experience seamless library access.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#explore"><Button size="lg">Explore Books <ArrowRight size={18} /></Button></a>
-              <Link to="/login?role=student"><Button size="lg" variant="outline" className="border-white/40 bg-white/10 text-white hover:bg-pink hover:border-pink">Scan QR Code <QrCode size={18} /></Button></Link>
+              <Link to="/login?role=student">
+                <Button size="lg" variant="outline" className="border-ivory/50 bg-forest/30 text-ivory hover:border-gold hover:bg-gold hover:text-forest">
+                  Scan QR Code <QrCode size={18} />
+                </Button>
+              </Link>
             </div>
-            <div className="mt-10 flex flex-wrap gap-6 text-sm text-white/75">
-              <div><span className="block text-2xl font-bold text-white">{stats.titles || '—'}</span>Titles</div>
-              <div><span className="block text-2xl font-bold text-white">{stats.copies || '—'}</span>Physical copies</div>
-              <div><span className="block text-2xl font-bold text-white">{stats.available || '—'}</span>Available now</div>
+            <div className="mt-10 flex flex-wrap gap-6 text-sm text-[#E8E4D8]">
+              <div><span className="block text-2xl font-bold text-ivory">{stats.titles || '—'}</span>Titles</div>
+              <div><span className="block text-2xl font-bold text-ivory">{stats.copies || '—'}</span>Physical copies</div>
+              <div><span className="block text-2xl font-bold text-ivory">{stats.available || '—'}</span>Available now</div>
             </div>
           </motion.div>
         </div>
@@ -102,9 +127,9 @@ export default function Landing() {
       <section id="explore" className="bg-sage py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <motion.div initial={reduce ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-pink">Catalog</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-deep">Catalog</p>
             <h2 className="mt-2 text-4xl font-extrabold text-forest md:text-5xl">Explore Your Next Read</h2>
-            <p className="mt-3 max-w-xl text-muted">Discover a world of knowledge, one book at a time. Live catalog from Smart Library inventory.</p>
+            <p className="mt-3 max-w-xl text-muted">Discover a world of knowledge, one book at a time. Live catalog from LibLoop inventory.</p>
           </motion.div>
           <div className="mt-6 flex items-center justify-end gap-2">
             <Button variant="outline" size="sm" onClick={() => scrollCarousel(-1)} aria-label="Previous"><ArrowLeft size={16} /></Button>
@@ -168,7 +193,7 @@ export default function Landing() {
               >
                 <Card className="h-full bg-sage/50 p-6">
                   <div className="flex items-center justify-between">
-                    <span className="text-3xl font-extrabold text-pink">{s.n}</span>
+                    <span className="text-3xl font-extrabold text-gold">{s.n}</span>
                     <s.icon className="text-forest" />
                   </div>
                   <h3 className="mt-4 text-2xl font-bold text-forest">{s.t}</h3>
@@ -184,7 +209,7 @@ export default function Landing() {
       <section id="categories" className="bg-sage py-20">
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <h2 className="text-4xl font-extrabold text-forest">Book Categories</h2>
-          <p className="mt-2 text-muted">Category counts reflect the live Smart Library database.</p>
+          <p className="mt-2 text-muted">Category counts reflect the live LibLoop database.</p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {(categories.length ? categories : CATEGORY_META.map((c) => ({ category: c.name, count: 0 }))).slice(0, 8).map((c, i) => {
               const meta = CATEGORY_META[i % CATEGORY_META.length]
@@ -194,7 +219,7 @@ export default function Landing() {
                     <div className="relative h-32 overflow-hidden">
                       <img src={meta.img} alt="" className="h-full w-full object-cover" loading="lazy" />
                       <div className="absolute inset-0 bg-forest/45" />
-                      <div className="absolute bottom-3 left-3 text-lg font-bold text-white">{c.category}</div>
+                      <div className="absolute bottom-3 left-3 text-lg font-bold text-ivory">{c.category}</div>
                     </div>
                     <div className="flex items-center justify-between p-4">
                       <span className="text-sm text-muted">{c.count} titles</span>
@@ -209,21 +234,25 @@ export default function Landing() {
       </section>
 
       {/* QR RETRIEVAL CTA */}
-      <section className="bg-forest py-20 text-white">
+      <section className="on-dark bg-forest py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 md:grid-cols-2 md:px-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-pink">QR retrieval</p>
-            <h2 className="mt-2 text-4xl font-extrabold text-white">Scan. Locate. Retrieve.</h2>
-            <p className="mt-3 text-white/75">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">QR retrieval</p>
+            <h2 className="mt-2 text-4xl font-extrabold text-ivory">Scan. Locate. Retrieve.</h2>
+            <p className="mt-3 text-[#E8E4D8]">
               Camera, image upload, or manual accession entry — every retrieval request is validated by the backend and approved by a librarian.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to="/login?role=student"><Button size="lg">Open Scanner</Button></Link>
-              <Link to="/login?role=librarian"><Button size="lg" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-pink hover:border-pink">Librarian Desk</Button></Link>
+              <Link to="/login?role=librarian">
+                <Button size="lg" variant="outline" className="border-ivory/40 bg-transparent text-ivory hover:border-gold hover:bg-gold hover:text-forest">
+                  Librarian Desk
+                </Button>
+              </Link>
             </div>
           </div>
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-deep p-6">
-            <div className="text-sm text-softpink">Scanner preview</div>
+          <div className="relative overflow-hidden rounded-3xl border border-gold/30 bg-deep p-6">
+            <div className="text-sm font-medium text-gold">Scanner preview</div>
             <div className="relative mx-auto mt-4 aspect-square max-w-xs overflow-hidden rounded-2xl border border-sage/30 bg-forest">
               <div className="absolute inset-8 rounded-xl border-2 border-sage/70" />
               <div className="absolute inset-x-10 top-0 h-0.5 scan-beam" />
@@ -241,7 +270,7 @@ export default function Landing() {
         <div className="mx-auto max-w-7xl px-4 md:px-6">
           <div className="grid items-center gap-8 md:grid-cols-2">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-pink">Maintenance</p>
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-deep">Maintenance</p>
               <h2 className="mt-2 text-4xl font-extrabold text-forest">Keep the collection accountable</h2>
               <p className="mt-3 text-muted">
                 Report damaged copies, shelf issues, and QR problems. Librarians manage inventory condition, reprints, and circulation integrity from the admin desk.
@@ -253,13 +282,13 @@ export default function Landing() {
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {[
-                { t: 'Damaged Books', c: 'softpink' },
+                { t: 'Damaged Books', c: 'gold' },
                 { t: 'Missing Books', c: 'sage' },
                 { t: 'Shelf Issues', c: 'sage' },
-                { t: 'QR Code Problems', c: 'softpink' },
+                { t: 'QR Code Problems', c: 'gold' },
               ].map((item) => (
                 <Card key={item.t} className="bg-sage/40 p-5">
-                  <Wrench className="text-pink" size={18} />
+                  <Wrench className="text-gold" size={18} />
                   <div className="mt-3 font-bold text-forest">{item.t}</div>
                   <div className="mt-1 text-xs text-muted">Tracked through librarian inventory & audit tools</div>
                 </Card>
@@ -275,13 +304,13 @@ export default function Landing() {
           <h2 className="text-4xl font-extrabold text-forest">Built for students and librarians</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             <Card className="p-7">
-              <ShieldCheck className="text-pink" />
+              <ShieldCheck className="text-gold" />
               <h3 className="mt-3 text-2xl font-bold text-forest">Student Dashboard</h3>
               <p className="mt-2 text-sm text-muted">Digital ID, discovery, QR scan, loans, due dates, reservations, and fines — all connected to live data.</p>
               <Link to="/login?role=student" className="mt-5 inline-flex"><Button>Enter student portal</Button></Link>
             </Card>
             <Card className="p-7">
-              <BookOpen className="text-pink" />
+              <BookOpen className="text-gold" />
               <h3 className="mt-3 text-2xl font-bold text-forest">Admin Dashboard</h3>
               <p className="mt-2 text-sm text-muted">Inventory, QR Studio, circulation approvals, returns, analytics, and audit history for everyday operations.</p>
               <Link to="/login?role=librarian" className="mt-5 inline-flex"><Button variant="secondary">Enter librarian portal</Button></Link>
@@ -290,33 +319,33 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer className="bg-forest py-14 text-white">
+      <footer className="on-dark bg-forest py-14">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 md:grid-cols-4 md:px-6">
           <div className="md:col-span-2">
-            <div className="text-2xl font-extrabold">Smart Library</div>
-            <p className="mt-3 max-w-md text-sm text-white/70">
+            <div className="text-2xl font-extrabold text-ivory">LibLoop</div>
+            <p className="mt-3 max-w-md text-sm text-[#E8E4D8]">
               QR-based circulation for PVPSIT Central Library (demonstration). Scan. Borrow. Return. Repeat.
             </p>
           </div>
           <div>
-            <div className="font-semibold text-softpink">Explore</div>
-            <div className="mt-3 space-y-2 text-sm text-white/75">
-              <a href="#explore" className="block hover:text-pink">Explore Books</a>
-              <a href="#how" className="block hover:text-pink">How It Works</a>
-              <Link to="/login?role=student" className="block hover:text-pink">QR Retrieval</Link>
+            <div className="font-semibold text-gold">Explore</div>
+            <div className="mt-3 space-y-2 text-sm text-[#E8E4D8]">
+              <a href="#explore" className="block hover:text-gold">Explore Books</a>
+              <a href="#how" className="block hover:text-gold">How It Works</a>
+              <Link to="/login?role=student" className="block hover:text-gold">QR Retrieval</Link>
             </div>
           </div>
           <div>
-            <div className="font-semibold text-softpink">Support</div>
-            <div className="mt-3 space-y-2 text-sm text-white/75">
-              <a href="#maintenance" className="block hover:text-pink">Maintenance</a>
-              <Link to="/login" className="block hover:text-pink">Login</Link>
-              <Link to="/register" className="block hover:text-pink">Sign Up</Link>
+            <div className="font-semibold text-gold">Support</div>
+            <div className="mt-3 space-y-2 text-sm text-[#E8E4D8]">
+              <a href="#maintenance" className="block hover:text-gold">Maintenance</a>
+              <Link to="/login" className="block hover:text-gold">Login</Link>
+              <Link to="/register" className="block hover:text-gold">Sign Up</Link>
             </div>
           </div>
         </div>
-        <div className="mx-auto mt-10 max-w-7xl border-t border-white/10 px-4 pt-6 text-xs text-white/50 md:px-6">
-          © {new Date().getFullYear()} Smart Library · LibLoop demonstration platform
+        <div className="mx-auto mt-10 max-w-7xl border-t border-white/10 px-4 pt-6 text-xs text-[#C9C4B6] md:px-6">
+          © {new Date().getFullYear()} LibLoop · Smart Library demonstration platform
         </div>
       </footer>
 

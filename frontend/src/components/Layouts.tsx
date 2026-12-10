@@ -59,12 +59,12 @@ export function LibrarianLayout() {
   return (
     <div className={cn('min-h-screen bg-sage lg:grid', collapsed ? 'lg:grid-cols-[84px_1fr]' : 'lg:grid-cols-[270px_1fr]')}>
       <aside className={cn(
-        'fixed inset-y-0 left-0 z-40 bg-forest text-white transition-all duration-300 lg:static',
+        'fixed inset-y-0 left-0 z-40 bg-forest text-ivory transition-all duration-300 lg:static',
         collapsed ? 'w-[84px]' : 'w-[270px]',
         open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
       )}>
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
-          <div className={cn('font-extrabold tracking-tight', collapsed ? 'text-sm' : 'text-lg')}>{collapsed ? 'SL' : 'Smart Library'}</div>
+          <div className={cn('font-extrabold tracking-tight text-ivory', collapsed ? 'text-sm' : 'text-lg')}>{collapsed ? 'LL' : 'LibLoop'}</div>
           <button className="hidden rounded-lg p-1.5 hover:bg-white/10 lg:inline-flex" onClick={() => setCollapsed((c) => !c)} aria-label="Collapse sidebar">
             {collapsed ? <ChevronsRight size={16} /> : <ChevronsLeft size={16} />}
           </button>
@@ -80,14 +80,14 @@ export function LibrarianLayout() {
               className={({ isActive }) =>
                 cn(
                   'relative flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm transition',
-                  isActive ? 'bg-white/10 text-white' : 'text-white/70 hover:bg-white/8 hover:text-white',
+                  isActive ? 'bg-white/10 text-ivory' : 'text-[#E8E4D8] hover:bg-white/8 hover:text-ivory',
                   collapsed && 'justify-center px-2',
                 )
               }
             >
               {({ isActive }) => (
                 <>
-                  {isActive && <motion.span layoutId="lib-nav-indicator" className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r bg-pink" />}
+                  {isActive && <motion.span layoutId="lib-nav-indicator" className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r bg-gold" />}
                   <item.icon size={18} className="shrink-0" />
                   {!collapsed && <span>{item.label}</span>}
                 </>
@@ -103,7 +103,7 @@ export function LibrarianLayout() {
             <button className="rounded-lg p-2 hover:bg-black/5 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
             <div>
               <div className="text-sm font-bold text-forest">{user?.full_name}</div>
-              <div className="text-xs text-muted">Administrator · Smart Library</div>
+              <div className="text-xs text-muted">Administrator · LibLoop</div>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -124,7 +124,7 @@ export function StudentLayout() {
   return (
     <div className="mx-auto min-h-screen max-w-5xl bg-sage/40 pb-24 md:pb-6">
       <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[var(--border)] bg-warm/95 px-4 backdrop-blur">
-        <Link to="/student" className="text-lg font-extrabold text-forest">Smart Library</Link>
+        <Link to="/student" className="text-lg font-extrabold text-forest">LibLoop</Link>
         <div className="flex items-center gap-2">
           {!online && <span className="flex items-center gap-1 text-xs text-red-600"><WifiOff size={14} /> Offline</span>}
           <ThemeToggle light />
@@ -143,7 +143,7 @@ export function StudentLayout() {
             {({ isActive }) => (
               <>
                 {isActive && <motion.span layoutId="stu-nav" className="absolute inset-0 rounded-full bg-white shadow-sm" />}
-                {isActive && <motion.span layoutId="stu-nav-dot" className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-pink" />}
+                {isActive && <motion.span layoutId="stu-nav-dot" className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-gold" />}
                 <span className="relative z-10 flex items-center gap-2"><item.icon size={15} />{item.label}</span>
               </>
             )}
@@ -158,7 +158,7 @@ export function StudentLayout() {
               key={item.to}
               to={item.to}
               end={item.end}
-              className={({ isActive }) => cn('flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium', isActive ? 'text-pink' : 'text-muted')}
+              className={({ isActive }) => cn('flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium', isActive ? 'text-deep' : 'text-muted')}
             >
               <item.icon size={18} />
               {item.label}

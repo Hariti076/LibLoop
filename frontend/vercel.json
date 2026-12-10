@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://REPLACE_WITH_RENDER_API_HOST/api/$1"
+      "destination": "https://libloop-backend.onrender.com/api/$1"
     },
     {
       "source": "/(.*)",
